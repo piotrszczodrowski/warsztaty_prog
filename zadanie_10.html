@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rozbudowany Menedżer Zadań</title>
+    <style>
+        :root {
+            --bg-color: #f4f5f7;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #555;
+            --border-color: #ccc;
+            --focus-color: #3b82f6;
+            --alert-bg: #f8d7da;
+            --alert-border: #dc3545;
+            --alert-text: #721c24;
+            --required-color: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        header {
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+            border-bottom: 3px solid #60a5fa;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #334155;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            color: #1e293b;
+        }
+
+        .alert {
+            background-color: var(--alert-bg);
+            border-left: 6px solid var(--alert-border);
+            color: var(--alert-text);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .alert ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-span-2 { grid-column: span 2; }
+        .col-span-3 { grid-column: span 3; }
+        .full-width { grid-column: 1 / -1; }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--required-color);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--focus-color);
+            box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            padding-top: 5px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #1e293b;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+            .col-span-2,
+            .col-span-3,
+            .full-width {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Rozbudowany Menedżer Zadań</h1>
+</header>
+
+<main>
+    <div class="card">
+        <h2>Dodaj nowe zadanie</h2>
+
+        <div class="alert">
+            <ul>
+                <li>Kategoria jest wymagana</li>
+            </ul>
+        </div>
+
+        <form action="#" method="POST">
+
+            <div class="form-group col-span-3">
+                <label for="tytul">Tytuł zadania: <span class="required">*</span></label>
+                <input type="text" id="tytul" name="tytul">
+            </div>
+            <div class="form-group col-span-3">
+                <label for="kategoria">Kategoria: <span class="required">*</span></label>
+                <select id="kategoria" name="kategoria">
+                    <option>Wybierz kategorię</option>
+                    <option>Domowe</option>
+                    <option>Praca</option>
+                    <option>Nauka</option>
+                    <option>Hobby</option>
+                    <option>Inne</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="opis">Opis zadania:</label>
+                <textarea id="opis" name="opis" rows="4"></textarea>
+            </div>
+
+            <div class="form-group col-span-2">
+                <label for="priorytet">Priorytet: <span class="required">*</span></label>
+                <select id="priorytet" name="priorytet">
+                    <option>Wybierz priorytet</option>
+                </select>
+            </div>
+            <div class="form-group col-span-2">
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+                    <option>Wybierz status</option>
+                </select>
+            </div>
+            <div class="form-group col-span-2">
+                <label for="data">Data wykonania: <span class="required">*</span></label>
+                <input type="text" id="data" name="data" placeholder="14.04.2025">
+            </div>
+
+            <div class="form-group col-span-2">
+                <label for="czas">Szacowany czas (minuty):</label>
+                <input type="number" id="czas" name="czas">
+            </div>
+            <div class="form-group col-span-2">
+                <label for="lokalizacja">Lokalizacja:</label>
+                <input type="text" id="lokalizacja" name="lokalizacja">
+            </div>
+            <div class="form-group col-span-2">
+                <label for="osoba">Osoba przypisana:</label>
+                <input type="text" id="osoba" name="osoba">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Potrzebne zasoby:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="komputer"> Komputer</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="internet"> Internet</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="telefon"> Telefon</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="samochod"> Samochód</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="ksiazka"> Książka</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="narzedzia"> Narzędzia</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="dokumenty"> Dokumenty</label>
+                    <label class="checkbox-item"><input type="checkbox" name="zasoby" value="inne"> Inne</label>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<footer>
+</footer>
+
+</body>
+</html>
